@@ -28,10 +28,11 @@
       </a>
       <nav class="nav-links" aria-label="Site">
         <a href="#standards">Standards</a>
+        <a href="#proof">Proof</a>
         <a href="#reviews">Reviews</a>
         <a href="#join">Join</a>
       </nav>
-      <a class="header-action" href="#join">Member Access</a>
+      <a class="header-action" href="#join" data-legal-trigger>Member Access</a>
     </header>
 
     <main id="top">
@@ -45,7 +46,9 @@
             trust.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#join">Join Research Community</a>
+            <a class="button primary" href="#join" data-legal-trigger>
+              Join Research Community
+            </a>
             <a class="button secondary" href="#standards">View Standards</a>
           </div>
         </div>
@@ -61,16 +64,16 @@
 
       <section class="intro-strip" aria-label="Community highlights">
         <div>
-          <span>Group Buys</span>
-          <strong>Private member rounds</strong>
+          <span>Rounds</span>
+          <strong>Coordinated access windows</strong>
         </div>
         <div>
-          <span>Testing</span>
-          <strong>Documentation visibility</strong>
+          <span>Records</span>
+          <strong>Documentation checklist</strong>
         </div>
         <div>
           <span>Reviews</span>
-          <strong>Verified transaction record</strong>
+          <strong>Member feedback trail</strong>
         </div>
       </section>
 
@@ -82,6 +85,8 @@
             <img
               src="assets/standards-visual.jpg"
               alt="Abstract glass panels representing verified documentation and sourcing standards."
+              loading="lazy"
+              decoding="async"
             />
           </figure>
         </div>
@@ -110,6 +115,41 @@
         </div>
       </section>
 
+      <section class="section proof-section" id="proof" aria-labelledby="proof-title">
+        <div class="proof-heading">
+          <p class="eyebrow">Private dossier</p>
+          <h2 id="proof-title">Proof without public theater.</h2>
+          <p>
+            Members see the context around each research round before they
+            participate: sourcing notes, document status, expected timing, and
+            member transaction history.
+          </p>
+        </div>
+        <div class="proof-ledger" aria-label="Member dossier checklist">
+          <article>
+            <span>01</span>
+            <div>
+              <h3>Round snapshot</h3>
+              <p>Availability, timing, and access terms are grouped in one private record.</p>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h3>Document status</h3>
+              <p>Members can see what documentation is present before joining a round.</p>
+            </div>
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <h3>Member signal</h3>
+              <p>Completed transactions and feedback help keep the circle accountable.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section process" aria-labelledby="process-title">
         <div class="process-heading">
           <p class="eyebrow">Member access</p>
@@ -118,18 +158,18 @@
         <div class="steps">
           <article>
             <span>01</span>
-            <h3>Create your account</h3>
-            <p>Early membership is open by request.</p>
+            <h3>Request access</h3>
+            <p>Share your research-use focus so the community can stay selective.</p>
           </article>
           <article>
             <span>02</span>
-            <h3>Enter the community</h3>
-            <p>Review current research sourcing opportunities.</p>
+            <h3>Review the dossier</h3>
+            <p>See current research sourcing opportunities with the relevant context.</p>
           </article>
           <article>
             <span>03</span>
-            <h3>Keep the record clean</h3>
-            <p>Completed transactions strengthen the member standard.</p>
+            <h3>Close the loop</h3>
+            <p>Completed transactions and feedback strengthen the member standard.</p>
           </article>
         </div>
       </section>
@@ -141,8 +181,8 @@
         </div>
         <div class="quote-panel">
           <p>
-            “Clean communication, clear expectations, and no guessing around
-            documentation. The process feels handled from start to finish.”
+            "The round notes, document checklist, and member feedback made the
+            process feel measured instead of public or rushed."
           </p>
           <span>Verified member review</span>
         </div>
@@ -153,18 +193,30 @@
           <p class="eyebrow">Invitation access</p>
           <h2 id="join-title">Request your seat.</h2>
           <p>
-            Get private access to current research availability, documentation,
-            community rounds, and transaction reviews.
+            Request access to current research availability, dossier notes,
+            community rounds, and member transaction reviews.
           </p>
         </div>
         <form class="join-form" id="joinForm">
           <label>
             <span>Email address</span>
-            <input type="email" name="email" placeholder="you@email.com" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="you@email.com"
+              autocomplete="email"
+              required
+            />
           </label>
           <label>
             <span>Research focus</span>
-            <input type="text" name="focus" placeholder="In-vitro research" />
+            <input
+              type="text"
+              name="focus"
+              placeholder="In-vitro research"
+              autocomplete="off"
+              maxlength="120"
+            />
           </label>
           <label class="checkbox">
             <input type="checkbox" required />
@@ -182,7 +234,7 @@
       <a href="#top">Back to top</a>
     </footer>
 
-    <div class="legal-modal" id="legalModal" aria-hidden="true">
+    <div class="legal-modal" id="legalModal" aria-hidden="true" hidden>
       <div class="legal-backdrop" data-legal-close></div>
       <section
         class="legal-dialog"
@@ -190,6 +242,7 @@
         aria-modal="true"
         aria-labelledby="legalTitle"
         aria-describedby="legalSummary"
+        tabindex="-1"
       >
         <div class="legal-brand">
           <span class="legal-monogram" aria-hidden="true">MP</span>
