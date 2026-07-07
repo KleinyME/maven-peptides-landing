@@ -3,10 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Maven Peptides</title>
+    <title>PepThrive MaeVin — Private Research Community</title>
     <meta
       name="description"
-      content="Maven Peptides is a private research community with curated sourcing, group buys, testing transparency, and member reviews."
+      content="PepThrive MaeVin is a private research community with curated sourcing, group buys, testing transparency, and member reviews."
+    />
+    <meta property="og:title" content="PepThrive MaeVin — Private Research Community" />
+    <meta
+      property="og:description"
+      content="A members-only research community built around vetted sourcing, clear documentation, and a quieter standard of trust."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23100b0e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%23dcc7aa'%3EP%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,21 +29,21 @@
   </head>
   <body>
     <header class="site-header" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Maven Peptides home">
+      <a class="brand" href="#top" aria-label="PepThrive MaeVin home">
         <span class="brand-mark" aria-hidden="true">
           <span></span>
           <span></span>
           <span></span>
         </span>
-        <span>Maven Peptides</span>
+        <span>PepThrive MaeVin</span>
       </a>
       <nav class="nav-links" aria-label="Site">
         <a href="#standards">Standards</a>
+        <a href="#process">Process</a>
         <a href="#proof">Proof</a>
-        <a href="#reviews">Reviews</a>
         <a href="#join">Join</a>
       </nav>
-      <a class="header-action" href="#join" data-legal-trigger>Member Access</a>
+      <a class="header-action" href="#join">Member Access</a>
     </header>
 
     <main id="top">
@@ -41,20 +52,18 @@
           <p class="eyebrow">Private research circle</p>
           <h1 id="hero-title">Access reserved for serious research.</h1>
           <p class="hero-lede">
-            Maven Peptides is a members-only research community built around
+            PepThrive MaeVin is a members-only research community built around
             vetted sourcing, clear documentation, and a quieter standard of
             trust.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#join" data-legal-trigger>
-              Join Research Community
-            </a>
+            <a class="button primary" href="#join">Join Research Community</a>
             <a class="button secondary" href="#standards">View Standards</a>
           </div>
         </div>
 
         <div class="hero-art" aria-hidden="true">
-          <img src="assets/hero-lab-v2.jpg" alt="" />
+          <img src="assets/hero-lab-v2.jpg" alt="" fetchpriority="high" />
           <div class="seal">
             <span>By request</span>
             <strong>Private Member Access</strong>
@@ -63,23 +72,23 @@
       </section>
 
       <section class="intro-strip" aria-label="Community highlights">
-        <div>
-          <span>Rounds</span>
-          <strong>Coordinated access windows</strong>
-        </div>
-        <div>
+        <a href="#standards">
           <span>Records</span>
           <strong>Documentation checklist</strong>
-        </div>
-        <div>
+        </a>
+        <a href="#process">
+          <span>Rounds</span>
+          <strong>Coordinated access windows</strong>
+        </a>
+        <a href="#proof">
           <span>Reviews</span>
           <strong>Member feedback trail</strong>
-        </div>
+        </a>
       </section>
 
       <section class="section split" id="standards" aria-labelledby="standards-title">
         <div class="standards-copy">
-          <p class="eyebrow">The Maven standard</p>
+          <p class="eyebrow">The PepThrive standard</p>
           <h2 id="standards-title">A private room for research sourcing.</h2>
           <figure class="standards-media">
             <img
@@ -115,10 +124,39 @@
         </div>
       </section>
 
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <div class="process-heading">
+          <p class="eyebrow">Member access</p>
+          <h2 id="process-title">Quiet access. Clear expectations.</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Request access</h3>
+            <p>Share your research-use focus so the community can stay selective.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Review the dossier</h3>
+            <p>See current research sourcing opportunities with the relevant context.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Close the loop</h3>
+            <p>Completed transactions and feedback strengthen the member standard.</p>
+          </article>
+        </div>
+        <div class="process-cta">
+          <a class="button primary" href="#join">Request access</a>
+        </div>
+      </section>
+
       <section class="section proof-section" id="proof" aria-labelledby="proof-title">
         <div class="proof-heading">
-          <p class="eyebrow">Private dossier</p>
-          <h2 id="proof-title">Proof without public theater.</h2>
+          <div>
+            <p class="eyebrow">Private dossier</p>
+            <h2 id="proof-title">Proof without public theater.</h2>
+          </div>
           <p>
             Members see the context around each research round before they
             participate: sourcing notes, document status, expected timing, and
@@ -148,44 +186,18 @@
             </div>
           </article>
         </div>
-      </section>
-
-      <section class="section process" aria-labelledby="process-title">
-        <div class="process-heading">
-          <p class="eyebrow">Member access</p>
-          <h2 id="process-title">Quiet access. Clear expectations.</h2>
-        </div>
-        <div class="steps">
-          <article>
-            <span>01</span>
-            <h3>Request access</h3>
-            <p>Share your research-use focus so the community can stay selective.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Review the dossier</h3>
-            <p>See current research sourcing opportunities with the relevant context.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Close the loop</h3>
-            <p>Completed transactions and feedback strengthen the member standard.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-        <div>
-          <p class="eyebrow">Member reputation</p>
-          <h2 id="reviews-title">Trust held inside the circle.</h2>
-        </div>
-        <div class="quote-panel">
-          <p>
-            "The round notes, document checklist, and member feedback made the
-            process feel measured instead of public or rushed."
-          </p>
-          <span>Verified member review</span>
-        </div>
+        <figure class="quote-panel">
+          <blockquote>
+            <p>
+              "The round notes, document checklist, and member feedback made the
+              process feel measured instead of public or rushed."
+            </p>
+          </blockquote>
+          <figcaption>Verified member review</figcaption>
+        </figure>
+        <p class="proof-cta">
+          <a class="button dark" href="#join">See the current round — request access</a>
+        </p>
       </section>
 
       <section class="join-section" id="join" aria-labelledby="join-title">
@@ -218,18 +230,17 @@
               maxlength="120"
             />
           </label>
-          <label class="checkbox">
-            <input type="checkbox" required />
-            <span>I confirm this account is for research-use access.</span>
-          </label>
           <button class="button primary" type="submit">Join Research Community</button>
+          <p class="form-note">
+            Access requires accepting the research-use agreement at submission.
+          </p>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>Maven Peptides</span>
+      <span>PepThrive MaeVin</span>
       <span>For research use only.</span>
       <a href="#top">Back to top</a>
     </footer>
@@ -245,9 +256,9 @@
         tabindex="-1"
       >
         <div class="legal-brand">
-          <span class="legal-monogram" aria-hidden="true">MP</span>
+          <span class="legal-monogram" aria-hidden="true">PM</span>
           <div>
-            <strong>Maven Peptides</strong>
+            <strong>PepThrive MaeVin</strong>
             <span>Research. Purpose. Integrity.</span>
           </div>
         </div>
@@ -262,7 +273,7 @@
 
         <div class="legal-summary" id="legalSummary">
           <p>
-            All products and materials provided by Maven Peptides are supplied
+            All products and materials provided by PepThrive MaeVin are supplied
             exclusively for in-vitro laboratory research. They are not intended
             for human or animal consumption, therapeutic use, diagnostic
             purposes, or any form of self-administration.
@@ -302,8 +313,9 @@
           <div class="legal-warning">
             <strong>Important:</strong> Misuse, misrepresentation, or violation
             of these terms may result in immediate account termination,
-            reporting to authorities, and potential legal action. Maven Peptides
-            reserves the right to refuse service to anyone at our discretion.
+            reporting to authorities, and potential legal action. PepThrive
+            MaeVin reserves the right to refuse service to anyone at our
+            discretion.
           </div>
 
           <div class="legal-actions">

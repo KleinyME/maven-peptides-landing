@@ -5,17 +5,11 @@ const legalDialog = document.querySelector(".legal-dialog");
 const legalForm = document.querySelector("#legalAgreementForm");
 const legalAccept = document.querySelector(".legal-accept");
 const legalCloseButtons = document.querySelectorAll("[data-legal-close]");
-const legalTriggers = document.querySelectorAll("[data-legal-trigger]");
-const legalStorageKey = "mavenLegalAgreementAccepted";
-const legalAutoDelayMs = 9000;
-const legalScrollFloor = 900;
+const legalStorageKey = "pepthriveLegalAgreementAccepted";
 const pageShell = [...document.body.children].filter(
   (child) => child !== legalModal && child.tagName !== "SCRIPT",
 );
-let legalPromptShown = false;
-let legalAutoReady = false;
 let legalAcceptedThisSession = false;
-let pendingTarget = null;
 let pendingJoinSubmit = false;
 let lastFocusedElement = null;
 let closeTimer;
@@ -66,6 +60,7 @@ function getFocusableElements() {
 function submitJoinRequest() {
   statusText.textContent =
     "Request received. We review research-use access before sending member details by email.";
+  statusText.classList.add("is-success");
   form.reset();
 }
 
@@ -73,20 +68,18 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   if (!hasAcceptedLegal()) {
-    openLegalModal({ target: "#join", submitAfterAccept: true });
+    openLegalModal({ submitAfterAccept: true });
     return;
   }
 
   submitJoinRequest();
 });
 
-function openLegalModal({ target = null, submitAfterAccept = false } = {}) {
+function openLegalModal({ submitAfterAccept = false } = {}) {
   if (!legalModal || hasAcceptedLegal()) return false;
 
   window.clearTimeout(closeTimer);
-  pendingTarget = target;
   pendingJoinSubmit = submitAfterAccept;
-  legalPromptShown = true;
   lastFocusedElement =
     document.activeElement instanceof HTMLElement ? document.activeElement : null;
   legalModal.hidden = false;
@@ -121,25 +114,11 @@ function closeLegalModal({ restoreFocus = true } = {}) {
   }
 }
 
-function handleScrollDisclaimer() {
-  if (!legalAutoReady || legalPromptShown || hasAcceptedLegal()) return;
-
-  const threshold = Math.max(legalScrollFloor, window.innerHeight * 1.35);
-  if (window.scrollY > threshold) openLegalModal();
-}
-
 function updateLegalAcceptState() {
   if (!legalForm || !legalAccept) return;
   const requiredChecks = [...legalForm.querySelectorAll('input[type="checkbox"]')];
   legalAccept.disabled = !requiredChecks.every((input) => input.checked);
 }
-
-window.setTimeout(() => {
-  legalAutoReady = true;
-  handleScrollDisclaimer();
-}, legalAutoDelayMs);
-
-window.addEventListener("scroll", handleScrollDisclaimer, { passive: true });
 
 legalForm?.addEventListener("change", updateLegalAcceptState);
 
@@ -150,16 +129,10 @@ legalForm?.addEventListener("submit", (event) => {
   setAcceptedLegal();
   closeLegalModal({ restoreFocus: false });
 
-  const target = pendingTarget;
   const shouldSubmit = pendingJoinSubmit;
-  pendingTarget = null;
   pendingJoinSubmit = false;
 
   window.setTimeout(() => {
-    if (target) {
-      document.querySelector(target)?.scrollIntoView({ block: "start" });
-    }
-
     if (shouldSubmit) {
       submitJoinRequest();
     }
@@ -168,15 +141,6 @@ legalForm?.addEventListener("submit", (event) => {
 
 legalCloseButtons.forEach((button) => {
   button.addEventListener("click", () => closeLegalModal());
-});
-
-legalTriggers.forEach((trigger) => {
-  trigger.addEventListener("click", (event) => {
-    if (hasAcceptedLegal()) return;
-
-    event.preventDefault();
-    openLegalModal({ target: trigger.getAttribute("href") || "#join" });
-  });
 });
 
 document.addEventListener("keydown", (event) => {
