@@ -1,0 +1,6 @@
+.agents/
+.codex/
+.codex-remote-attachments/
+.vercel/
+node_modules/
+npm-debug.log*
