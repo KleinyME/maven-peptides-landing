@@ -176,6 +176,89 @@
       <a href="#top">Back to top</a>
     </footer>
 
+    <div class="legal-modal" id="legalModal" aria-hidden="true">
+      <div class="legal-backdrop" data-legal-close></div>
+      <section
+        class="legal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legalTitle"
+        aria-describedby="legalSummary"
+      >
+        <div class="legal-brand">
+          <span class="legal-monogram" aria-hidden="true">MP</span>
+          <div>
+            <strong>Maven Peptides</strong>
+            <span>Research. Purpose. Integrity.</span>
+          </div>
+        </div>
+
+        <div class="legal-heading">
+          <span class="legal-shield" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Please review before accessing</p>
+            <h2 id="legalTitle">Important Legal Agreement</h2>
+          </div>
+        </div>
+
+        <div class="legal-summary" id="legalSummary">
+          <p>
+            All products and materials provided by Maven Peptides are supplied
+            exclusively for in-vitro laboratory research. They are not intended
+            for human or animal consumption, therapeutic use, diagnostic
+            purposes, or any form of self-administration.
+          </p>
+          <p>
+            By continuing, you confirm that you are a qualified researcher and
+            agree to use these materials in full compliance with all applicable
+            laws and regulations.
+          </p>
+        </div>
+
+        <form class="legal-checks" id="legalAgreementForm">
+          <p class="legal-check-title">By checking each box, you acknowledge that:</p>
+          <label>
+            <input type="checkbox" name="age" required />
+            <span>I am at least 21 years of age.</span>
+          </label>
+          <label>
+            <input type="checkbox" name="researcher" required />
+            <span>I am a qualified researcher conducting legitimate in-vitro research.</span>
+          </label>
+          <label>
+            <input type="checkbox" name="use" required />
+            <span>
+              I understand these products are not for human consumption,
+              self-administration, or therapeutic use.
+            </span>
+          </label>
+          <label>
+            <input type="checkbox" name="laws" required />
+            <span>
+              I agree to comply with all applicable federal, state, and local
+              laws regarding research materials.
+            </span>
+          </label>
+
+          <div class="legal-warning">
+            <strong>Important:</strong> Misuse, misrepresentation, or violation
+            of these terms may result in immediate account termination,
+            reporting to authorities, and potential legal action. Maven Peptides
+            reserves the right to refuse service to anyone at our discretion.
+          </div>
+
+          <div class="legal-actions">
+            <button class="legal-decline" type="button" data-legal-close>
+              I Do Not Agree
+            </button>
+            <button class="legal-accept" type="submit" disabled>
+              I Agree & Continue
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>
