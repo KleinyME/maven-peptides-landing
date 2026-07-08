@@ -768,9 +768,19 @@ h3 {
   line-height: 1;
 }
 
+.legal-brand em {
+  display: block;
+  margin-top: 0.28rem;
+  color: var(--champagne);
+  font-family: "DM Serif Display", serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+
 .legal-brand span:last-child {
   display: block;
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   color: rgba(255, 248, 243, 0.64);
   font-size: 0.76rem;
   font-weight: 800;
