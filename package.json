@@ -1,0 +1,9 @@
+{
+  "name": "pepthrive-maevin-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PepThrive MaeVin private research community landing page.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
