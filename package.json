@@ -4,6 +4,7 @@
   "private": true,
   "description": "PepThrive MaeVin private research community landing page.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/auth.test.js"
   }
 }
